@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ritmo: arma tu propia base</title>
+    <meta name="description" content="Caja de ritmos con ocho sonidos hechos en vivo por el navegador. Enciende pasos, cambia el tempo y comparte tu base con un enlace." />
+    <meta name="theme-color" content="#f2452b" />
+    <meta property="og:title" content="Ritmo: arma tu propia base" />
+    <meta property="og:description" content="Caja de ritmos con ocho sonidos hechos en vivo por el navegador." />
+    <meta property="og:image" content="https://eze-cast.github.io/ritmo-secuenciador/assets/vista.png" />
+    <link rel="icon" href="assets/icono.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <main>
+      <header class="cabeza">
+        <h1>Ritmo</h1>
+        <svg class="escenario" id="escenario" viewBox="0 0 800 130" aria-hidden="true"></svg>
+      </header>
+
+      <section class="mandos" aria-label="Controles">
+        <button class="tocar" id="tocar" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="icono-tocar" d="M6 3l15 9-15 9z" /></svg>
+          <span id="texto-tocar">Tocar</span>
+        </button>
+
+        <label class="control">
+          <span>Tempo <output id="valor-tempo"></output></span>
+          <input id="tempo" type="range" min="60" max="180" step="1" />
+        </label>
+
+        <label class="control">
+          <span>Swing <output id="valor-swing"></output></span>
+          <input id="swing" type="range" min="0" max="60" step="5" />
+        </label>
+
+        <div class="grupo" id="bases" role="group" aria-label="Bases listas"></div>
+
+        <div class="grupo grupo-final">
+          <button type="button" id="limpiar">Limpiar</button>
+          <button type="button" id="compartir">Copiar enlace</button>
+        </div>
+      </section>
+
+      <section class="rejilla-marco" aria-label="Pasos">
+        <div class="rejilla" id="rejilla"></div>
+      </section>
+
+      <footer>
+        <p>
+          La barra espaciadora toca y detiene. En Bajo y Melodía, cada toque en el mismo paso sube la nota.
+        </p>
+        <p>Hecho por <a href="https://www.ezekielcastillo.com.mx/">Ezekiel Castillo</a></p>
+      </footer>
+    </main>
+
+    <p class="solo-lectores" id="aviso" role="status"></p>
+
+    <script src="js/sonidos.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

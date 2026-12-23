@@ -1,0 +1,310 @@
+:root {
+  --rojo: #f2452b;
+  --rojo-hondo: #d4301a;
+  --noche: #1c1440;
+  --rosa: #ffd9e0;
+  --crema: #fff5ea;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--rojo);
+  color: var(--noche);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--noche);
+  outline-offset: 2px;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+  max-width: 1320px;
+  min-height: 100dvh;
+  margin: auto;
+  padding: 28px clamp(16px, 4vw, 48px);
+}
+
+.cabeza {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px clamp(24px, 5vw, 72px);
+}
+
+h1 {
+  font-family: "Dela Gothic One", sans-serif;
+  font-size: clamp(56px, 9.5vw, 132px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.escenario {
+  width: 100%;
+  overflow: visible;
+}
+
+.figura {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mandos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+}
+
+.tocar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 156px;
+  padding: 15px 26px 15px 22px;
+  background: var(--noche);
+  color: var(--crema);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.tocar:hover {
+  background: #2d2162;
+}
+
+.tocar svg {
+  width: 24px;
+  fill: var(--crema);
+}
+
+.control {
+  display: grid;
+  gap: 4px;
+  width: 150px;
+}
+
+.control span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.control output {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: linear-gradient(var(--noche), var(--noche)) center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 22px;
+  background: var(--crema);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+  background: var(--crema);
+}
+
+.grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.grupo-final {
+  margin-left: auto;
+}
+
+.grupo button {
+  padding: 12px 16px;
+  background: var(--rojo-hondo);
+  color: #fff;
+  font-weight: 600;
+}
+
+.grupo button:hover,
+.grupo button.activa {
+  background: var(--rosa);
+  color: var(--noche);
+}
+
+.rejilla-marco {
+  overflow-x: auto;
+  margin-inline: calc(clamp(16px, 4vw, 48px) * -1);
+  padding: 4px clamp(16px, 4vw, 48px) 10px;
+}
+
+.rejilla {
+  display: grid;
+  gap: 6px;
+  min-width: 860px;
+}
+
+.pista {
+  display: grid;
+  grid-template-columns: 148px repeat(16, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pista-nombre {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 4px;
+  background: var(--rojo);
+  text-align: left;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pista-nombre svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.pista-nombre:hover {
+  color: #fff;
+}
+
+.pista.silenciada .pista-nombre {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.pista.silenciada .paso {
+  opacity: 0.45;
+}
+
+.paso {
+  display: grid;
+  place-items: center;
+  height: clamp(36px, 5.3vh, 52px);
+  background: var(--rojo-hondo);
+  color: var(--noche);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.paso.tiempo-fuerte {
+  background: #bb2511;
+}
+
+.paso:hover {
+  background: #ff7a5f;
+}
+
+.paso.encendido {
+  background: var(--crema);
+}
+
+.pista:nth-child(even) .paso.encendido {
+  background: var(--rosa);
+}
+
+.paso.actual {
+  box-shadow: inset 0 -5px 0 var(--noche);
+}
+
+.paso.encendido.actual {
+  background: var(--noche);
+  color: var(--crema);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 40px;
+}
+
+footer a {
+  color: inherit;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  main {
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .cabeza {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  h1 {
+    font-size: 22vw;
+  }
+
+  .tocar {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .control {
+    flex: 1;
+  }
+
+  .grupo-final {
+    margin-left: 0;
+  }
+
+  .pista {
+    grid-template-columns: 112px repeat(16, minmax(0, 1fr));
+  }
+
+  .pista-nombre {
+    font-size: 16px;
+  }
+
+  .paso {
+    height: 42px;
+  }
+}
